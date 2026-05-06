@@ -1,0 +1,5 @@
+version: 2
+
+models:
+  - name: example_connection_check
+    description: Minimal view to verify dbt can build objects on VAST through Trino.

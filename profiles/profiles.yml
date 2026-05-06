@@ -1,0 +1,15 @@
+# Usage: export DBT_PROFILES_DIR="$PWD/profiles" (or copy this file to ~/.dbt/profiles.yml).
+# VAST via Trino uses catalog "vast" and schema "bucket|namespace" (see .env.example).
+vast_trino:
+  target: dev
+  outputs:
+    dev:
+      type: trino
+      method: none
+      user: "{{ env_var('TRINO_USER') }}"
+      host: "{{ env_var('TRINO_HOST') }}"
+      port: "{{ env_var('TRINO_PORT') | int }}"
+      http_scheme: "{{ env_var('TRINO_HTTP_SCHEME', 'http') }}"
+      catalog: "{{ env_var('TRINO_CATALOG', 'vast') }}"
+      schema: "{{ env_var('VAST_DBT_SCHEMA') }}"
+      threads: 1

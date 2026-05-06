@@ -1,0 +1,15 @@
+name: vast_dbt_minimal
+version: 1.0.0
+config-version: 2
+profile: vast_trino
+
+# Match snowch/vastdata_siem_demo pattern for clusters using self-signed TLS.
+flags:
+  require_certificate_validation: false
+
+model-paths: ["models"]
+
+models:
+  vast_dbt_minimal:
+    example:
+      +materialized: view
